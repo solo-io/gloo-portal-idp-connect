@@ -3,10 +3,10 @@ module github.com/solo-io/gloo-portal-idp-connect
 go 1.24.6
 
 require (
-	github.com/aws/aws-sdk-go-v2 v1.21.2
-	github.com/aws/aws-sdk-go-v2/config v1.19.1
-	github.com/aws/aws-sdk-go-v2/service/cognitoidentityprovider v1.28.0
-	github.com/aws/smithy-go v1.19.0
+	github.com/aws/aws-sdk-go-v2 v1.51.0
+	github.com/aws/aws-sdk-go-v2/config v1.34.1
+	github.com/aws/aws-sdk-go-v2/service/cognitoidentityprovider v1.82.1
+	github.com/aws/smithy-go v1.31.0
 	github.com/getkin/kin-openapi v0.132.0
 	github.com/go-resty/resty/v2 v2.12.0
 	github.com/golang/mock v1.6.0
@@ -27,6 +27,9 @@ require (
 )
 
 require (
+	github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.18 // indirect
+	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.30 // indirect
+	github.com/aws/aws-sdk-go-v2/service/signin v1.16.1 // indirect
 	github.com/cenkalti/backoff/v5 v5.0.3 // indirect
 	github.com/decred/dcrd/dcrec/secp256k1/v4 v4.4.0 // indirect
 	github.com/go-jose/go-jose/v4 v4.1.4 // indirect
@@ -46,15 +49,14 @@ require (
 
 require (
 	github.com/apapsch/go-jsonmerge/v2 v2.0.0 // indirect
-	github.com/aws/aws-sdk-go-v2/credentials v1.13.43 // indirect
-	github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.13.13 // indirect
-	github.com/aws/aws-sdk-go-v2/internal/configsources v1.1.43 // indirect
-	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.4.37 // indirect
-	github.com/aws/aws-sdk-go-v2/internal/ini v1.7.3 // indirect
-	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.9.37 // indirect
-	github.com/aws/aws-sdk-go-v2/service/sso v1.15.2 // indirect
-	github.com/aws/aws-sdk-go-v2/service/ssooidc v1.17.3 // indirect
-	github.com/aws/aws-sdk-go-v2/service/sts v1.23.2 // indirect
+	github.com/aws/aws-sdk-go-v2/credentials v1.22.1 // indirect
+	github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.15 // indirect
+	github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.18 // indirect
+	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.18 // indirect
+	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.18 // indirect
+	github.com/aws/aws-sdk-go-v2/service/sso v1.41.1 // indirect
+	github.com/aws/aws-sdk-go-v2/service/ssooidc v1.46.1 // indirect
+	github.com/aws/aws-sdk-go-v2/service/sts v1.57.1 // indirect
 	github.com/davecgh/go-spew v1.1.1 // indirect
 	github.com/emicklei/go-restful/v3 v3.11.0 // indirect
 	github.com/evanphx/json-patch/v5 v5.8.0 // indirect

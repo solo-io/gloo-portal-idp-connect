@@ -1,0 +1,63 @@
+{
+  $schema: 'https://docs.renovatebot.com/renovate-schema.json',
+  // Bumps Go modules on main. Renovate runs from solo-io/solo-tools
+  // (docs/renovate.md there), which also sets the shared defaults: no PR
+  // limits, semantic commits and majors behind the Dependency Dashboard.
+
+  // Go modules only. The Dockerfile's Go image moves by hand with the go
+  // directive and the workflow's GO_VERSION, which Renovate can't change; its
+  // runtime image is :latest.
+  enabledManagers: ['gomod'],
+  vulnerabilityAlerts: { enabled: false },
+  postUpdateOptions: ['gomodTidy'],
+
+  packageRules: [
+    {
+      description: 'Go modules: one PR for everything not grouped below',
+      matchManagers: ['gomod'],
+      groupName: 'Go modules',
+    },
+    {
+      // The golang:1.24 build image can't fetch a newer toolchain, so a module
+      // that needs one breaks the image build.
+      description: 'Go modules: no release that needs a newer Go',
+      matchManagers: ['gomod'],
+      constraintsFiltering: 'strict',
+    },
+    {
+      description: 'Go version: bumped by hand',
+      matchManagers: ['gomod'],
+      matchDepTypes: ['golang', 'toolchain'],
+      enabled: false,
+    },
+    {
+      // Released together; the config and service modules build on the core one.
+      description: 'AWS SDK modules move together',
+      matchManagers: ['gomod'],
+      matchPackageNames: ['github.com/aws/**'],
+      groupName: 'AWS SDK',
+    },
+    {
+      description: 'Kubernetes modules move together',
+      matchManagers: ['gomod'],
+      matchPackageNames: ['k8s.io/**', 'sigs.k8s.io/**'],
+      groupName: 'Kubernetes modules',
+    },
+    {
+      // Newer echo deprecates middleware.Logger, which fails style-check until
+      // the connectors stop calling it, and newer oapi-codegen/runtime requires
+      // that echo. Kept apart so they don't block the other modules.
+      description: 'echo and oapi-codegen/runtime: their own PR',
+      matchManagers: ['gomod'],
+      matchPackageNames: ['github.com/labstack/echo/**', 'github.com/oapi-codegen/runtime'],
+      groupName: 'echo',
+    },
+    {
+      // The Makefile installs the matching mockgen.
+      description: 'go.uber.org/mock: bumped by hand with mockgen',
+      matchManagers: ['gomod'],
+      matchPackageNames: ['go.uber.org/mock'],
+      enabled: false,
+    },
+  ],
+}
